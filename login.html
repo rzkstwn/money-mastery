@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+<link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+<div class="auth-box">
+  <h2>Money Manager</h2>
+  <button onclick="loginGoogle()">Login Google</button>
+</div>
+
+<script type="module">
+import { loginGoogle } from "./js/auth.js";
+window.loginGoogle = loginGoogle;
+</script>
+
+</body>
+</html>

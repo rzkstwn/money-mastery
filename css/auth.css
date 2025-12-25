@@ -1,0 +1,21 @@
+body {
+  background: linear-gradient(135deg,#2563eb,#4f46e5);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  font-family:Arial;
+}
+.auth-box {
+  background:white;
+  padding:30px;
+  border-radius:10px;
+}
+button {
+  width:100%;
+  padding:10px;
+  background:#2563eb;
+  color:white;
+  border:none;
+  border-radius:5px;
+}
