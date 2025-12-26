@@ -1,24 +1,37 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<title>Register</title>
-<link rel="stylesheet" href="css/auth.css">
+  <meta charset="UTF-8">
+  <title>Daftar | Money Manager</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
-<body>
+<body class="auth-bg">
+  <div class="auth-card">
+    <h2>Money Manager</h2>
+    <p class="subtitle">Daftar akun baru</p>
 
-<div class="auth-box">
-  <h2>Register</h2>
+    <!-- FORM REGISTER -->
+    <form id="registerForm" class="auth-form">
+      <div class="input-group">
+        <i class="fa fa-envelope"></i>
+        <input type="email" id="regEmail" placeholder="Email" required />
+      </div>
 
-  <input type="text" id="name" placeholder="Nama Lengkap">
-  <input type="email" id="email" placeholder="Email">
-  <input type="password" id="password" placeholder="Password">
+      <div class="input-group">
+        <i class="fa fa-lock"></i>
+        <input type="password" id="regPassword" placeholder="Password" required />
+      </div>
 
-  <button onclick="register()">Daftar</button>
+      <button type="submit" class="btn-primary">Daftar</button>
+    </form>
 
-  <p>Sudah punya akun? <a href="login.html">Login</a></p>
-</div>
+    <p class="link-text">
+      Sudah punya akun? <a href="index.html">Login</a>
+    </p>
+  </div>
 
-<script src="js/auth.js"></script>
+  <script type="module" src="js/register.js"></script>
 </body>
 </html>

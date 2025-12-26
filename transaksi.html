@@ -1,67 +1,25 @@
 <!DOCTYPE html>
-<html lang="id">
+<html>
 <head>
-  <meta charset="UTF-8">
-  <title>Dashboard - Money Mastery</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<nav class="navbar">
-  <h2>Money Mastery</h2>
-  <button onclick="logout()">Logout</button>
-</nav>
+<h2>Transaksi</h2>
 
-<section class="dashboard">
-  <h3>Dashboard Keuangan</h3>
+<form id="formTransaksi">
+  <select name="jenis">
+    <option value="Masuk">Masuk</option>
+    <option value="Keluar">Keluar</option>
+  </select>
+  <input type="number" name="jumlah" placeholder="Jumlah" required>
+  <input type="text" name="catatan" placeholder="Catatan">
+  <button>Tambah</button>
+</form>
 
-  <div class="cards">
-    <div class="card income">
-      <p>Saldo</p>
-      <h4 id="saldo">Rp 0</h4>
-    </div>
-    <div class="card expense">
-      <p>Pengeluaran</p>
-      <h4 id="keluar">Rp 0</h4>
-    </div>
-    <div class="card balance">
-      <p>Sisa</p>
-      <h4 id="sisa">Rp 0</h4>
-    </div>
-  </div>
+<ul id="listTransaksi"></ul>
 
-  <div class="form-box">
-    <h4>Tambah Transaksi</h4>
-    <select id="type">
-      <option value="in">Pemasukan</option>
-      <option value="out">Pengeluaran</option>
-    </select>
-    <input id="desc" placeholder="Keterangan">
-    <input id="amount" type="number" placeholder="Jumlah">
-    <button onclick="addTransaction()">Tambah</button>
-  </div>
-
-  <div class="table-box">
-    <h4>Riwayat Transaksi</h4>
-    <table>
-      <thead>
-        <tr>
-          <th>Tanggal</th>
-          <th>Keterangan</th>
-          <th>Tipe</th>
-          <th>Jumlah</th>
-        </tr>
-      </thead>
-      <tbody id="list"></tbody>
-    </table>
-  </div>
-</section>
-
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-
-<script src="js/firebase.js"></script>
-<script src="js/dashboard.js"></script>
+<script type="module" src="js/auth.js"></script>
+<script type="module" src="js/transaksi.js"></script>
 </body>
 </html>

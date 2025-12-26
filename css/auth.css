@@ -1,21 +1,47 @@
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
 body {
-  background: linear-gradient(135deg,#2563eb,#4f46e5);
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  height:100vh;
-  font-family:Arial;
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #5f7cff, #8f5cff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
-.auth-box {
-  background:white;
-  padding:30px;
-  border-radius:10px;
+
+.auth-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
 }
-button {
-  width:100%;
-  padding:10px;
-  background:#2563eb;
-  color:white;
-  border:none;
-  border-radius:5px;
+
+.auth-card {
+  background: white;
+  padding: 40px;
+  border-radius: 16px;
+  width: 320px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.auth-card h2 {
+  margin-bottom: 20px;
+}
+
+.google-btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: #4285F4;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.google-btn:hover {
+  background: #357ae8;
 }

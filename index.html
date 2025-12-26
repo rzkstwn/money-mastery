@@ -2,32 +2,70 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <title>Money Mastery - Login</title>
+  <title>Money Mastery</title>
   <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
-<body class="login-bg">
+<body>
 
-<div class="login-box">
-  <h1>Money Mastery</h1>
-  <p>Kelola keuanganmu dengan mudah</p>
+<header class="navbar">
+  <h2>Money Mastery</h2>
+ <button id="logoutBtn" class="btn-logout">Logout</button>
+</header>
 
-  <input id="email" type="email" placeholder="Email">
-  <input id="password" type="password" placeholder="Password">
+<main class="container">
 
-  <button class="btn primary" onclick="login()">Login</button>
-  <button class="btn outline" onclick="register()">Register</button>
+  <h3>Dashboard Keuangan</h3>
 
-  <div class="divider">atau</div>
+  <div class="cards">
+    <div class="card green">
+      <p>Total Pemasukan</p>
+      <h2 id="income">Rp 0</h2>
+    </div>
+    <div class="card red">
+      <p>Total Pengeluaran</p>
+      <h2 id="expense">Rp 0</h2>
+    </div>
+    <div class="card blue">
+      <p>Saldo</p>
+      <h2 id="saldo">Rp 0</h2>
+    </div>
+  </div>
 
-  <button class="btn google" onclick="loginGoogle()">
-    Login dengan Google
-  </button>
-</div>
+  <section class="form-box">
+    <h3>Tambah Transaksi</h3>
+    <form id="formTransaksi">
+      <select id="type">
+        <option value="income">Pemasukan</option>
+        <option value="expense">Pengeluaran</option>
+      </select>
+      <input type="text" id="desc" placeholder="Keterangan" required>
+      <input type="number" id="amount" placeholder="Jumlah" required>
+      <button type="submit">Tambahkan</button>
+    </form>
+  </section>
 
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <section class="table-box">
+    <h3>Riwayat Transaksi</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Tanggal</th>
+          <th>Keterangan</th>
+          <th>Tipe</th>
+          <th>Jumlah</th>
+        </tr>
+      </thead>
+      <tbody id="history"></tbody>
+    </table>
+  </section>
 
-<script src="js/firebase.js"></script>
-<script src="js/auth.js"></script>
+  <canvas id="chart"></canvas>
+
+</main>
+
+<script type="module" src="js/dashboard.js"></script>
+<script type="module" src="js/transaksi.js"></script>
+<script type="module" src="js/chart.js"></script>
 </body>
 </html>

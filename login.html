@@ -1,20 +1,48 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-<title>Login</title>
-<link rel="stylesheet" href="css/auth.css">
+  <meta charset="UTF-8" />
+  <title>Login | Money Manager</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
 </head>
-<body>
+<body class="auth-bg">
+  <div class="auth-card">
+    <h2>Money Manager</h2>
+    <p class="subtitle">Masuk untuk kelola keuanganmu</p>
 
-<div class="auth-box">
-  <h2>Money Manager</h2>
-  <button onclick="loginGoogle()">Login Google</button>
-</div>
+    <!-- FORM LOGIN -->
+    <form id="loginForm" class="auth-form">
+      <div class="input-group">
+        <i class="fa fa-envelope"></i>
+        <input type="email" id="email" placeholder="Email" required />
+      </div>
 
-<script type="module">
-import { loginGoogle } from "./js/auth.js";
-window.loginGoogle = loginGoogle;
-</script>
+      <div class="input-group">
+        <i class="fa fa-lock"></i>
+        <input type="password" id="password" placeholder="Password" required />
+      </div>
 
+      <button type="submit" class="btn-primary">Login</button>
+    </form>
+
+    <div class="divider">atau</div>
+
+    <!-- LOGIN GOOGLE -->
+    <button id="googleLogin" class="btn-google">
+      <i class="fa-brands fa-google"></i> Login dengan Google
+    </button>
+
+    <p class="link-text">
+      Belum punya akun? <a href="register.html">Daftar</a>
+    </p>
+  </div>
+
+  <script type="module" src="js/firebase.js"></script>
+  <script type="module" src="js/auth.js"></script>
 </body>
 </html>

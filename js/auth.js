@@ -1,44 +1,34 @@
-function login() {
-  auth.signInWithEmailAndPassword(
-    email.value, password.value
-  ).then(() => location.href = "dashboard.html");
-}
+import { auth, provider } from "./firebase.js";
+import { signInWithEmailAndPassword, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
-function register() {
-  auth.createUserWithEmailAndPassword(
-    email.value, password.value
-  ).then(() => location.href = "dashboard.html");
-}
+const loginForm = document.getElementById("loginForm");
+const googleLoginBtn = document.getElementById("googleLogin");
 
-function loginGoogle() {
-  const provider = new firebase.auth.GoogleAuthProvider();
-  auth.signInWithPopup(provider)
-    .then(() => location.href = "dashboard.html");
-}
-function login() {
+// Login dengan Email/Password
+loginForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
   const email = document.getElementById("email").value;
   const password = document.getElementById("password").value;
 
-  auth.signInWithEmailAndPassword(email, password)
-    .then(() => {
-      alert("Login berhasil");
-      window.location.href = "dashboard.html";
-    })
-    .catch(err => alert(err.message));
-}
+  console.log("Login dicoba dengan:", email, password);
 
-function register() {
-  const email = document.getElementById("email").value;
-  const password = document.getElementById("password").value;
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    window.location.href = "index.html";
+  } catch (error) {
+    alert("Login gagal: " + error.message);
+    console.error(error);
+  }
+});
 
-  auth.createUserWithEmailAndPassword(email, password)
-    .then(() => alert("Register berhasil"))
-    .catch(err => alert(err.message));
-}
-
-function loginGoogle() {
-  const provider = new firebase.auth.GoogleAuthProvider();
-  auth.signInWithPopup(provider)
-    .then(() => window.location.href = "dashboard.html")
-    .catch(err => alert(err.message));
-}
+// Login dengan Google
+googleLoginBtn.addEventListener("click", async () => {
+  try {
+    await signInWithPopup(auth, provider);
+    window.location.href = "index.html";
+  } catch (error) {
+    alert("Login Google gagal: " + error.message);
+    console.error(error);
+  }
+});
